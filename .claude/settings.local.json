@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(sp.constitution)",
+      "Bash(git fetch --all --prune)",
+      "Bash(ls -1d specs/*-todo-console-app)",
+      "Bash(powershell -ExecutionPolicy Bypass -File \".specify/scripts/powershell/create-new-feature.ps1\" -Json -Number 1 -ShortName \"todo-console-app\" -FeatureDescription \"In-Memory Todo Python Console Application\n\nTarget audience:\n- Beginner to intermediate Python learners\n- Evaluators reviewing spec-driven and agentic development workflows\n\nObjective:\nBuild a simple command-line todo application that manages tasks entirely in memory. The application demonstrates clean architecture, spec-driven design, and agent-based code generation using Claude Code and Spec-Kit Plus.\n\nCore functionality:\n- Add a task with title and description\n- View all tasks with:\n  - Unique ID\n  - Title\n  - Description\n  - Completion status \\(Pending / Completed\\)\n- Update an existing task''s title or description by ID\n- Delete a task by ID\n- Mark a task as complete or incomplete by ID\n\nBehavior rules:\n- IDs must be auto-generated and unique during runtime\n- Tasks exist only during program execution \\(no persistence\\)\n- Invalid IDs must show a clear error message\n- Console menu must loop until user exits\n- User input must be validated \\(no crashes on wrong input\\)\n\nSuccess criteria:\n- User can complete all five operations from the console\n- Task list accurately reflects all changes in real time\n- Output is easy to understand without reading code\n- No unused features or speculative functionality\n\nConstraints:\n- Python 3.13+\n- Console-only interaction\n- In-memory data structures only\n- No file I/O, databases, or networking\n\nNot building:\n- User authentication or accounts\n- File-based or database persistence\n- GUI or web interface\n- Advanced features \\(due dates, priorities, reminders\\)\n- Unit tests or CI pipelines \\(out of scope for Phase I\\)\n\nDelivery expectations:\n- Works as a standalone console app\n- Designed to be extendable in future phases\n- Fully aligned with the constitution and specs\")",
+      "Skill(sp.plan)",
+      "Bash(powershell -ExecutionPolicy Bypass -File \".specify/scripts/powershell/setup-plan.ps1\" -Json)",
+      "Bash(powershell -ExecutionPolicy Bypass -File \".specify/scripts/powershell/update-agent-context.ps1\" -AgentType claude)",
+      "Skill(sp.tasks)",
+      "Bash(powershell -ExecutionPolicy Bypass -File \".specify/scripts/powershell/check-prerequisites.ps1\" -Json)",
+      "Skill(sp.implement)",
+      "Bash(powershell -ExecutionPolicy Bypass -File \".specify/scripts/powershell/check-prerequisites.ps1\" -Json -RequireTasks -IncludeTasks)",
+      "Bash(python src/cli/todo_app.py)",
+      "Bash(timeout 10s python src/cli/todo_app.py)",
+      "Bash(python test_functionality.py)"
+    ]
+  }
+}

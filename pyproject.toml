@@ -1,0 +1,16 @@
+[project]
+name = "todo-console-app"
+version = "0.1.0"
+description = "In-Memory Todo Python Console Application"
+readme = "README.md"
+requires-python = ">=3.13"
+license = {text = "MIT"}
+authors = [
+    {name = "Developer", email = "dev@example.com"}
+]
+
+[project.scripts]
+todo-app = "src.cli.todo_app:main"
+
+[tool.setuptools]
+py-modules = []
